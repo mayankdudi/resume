@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mayank Kumar - Full Stack & AI Integration Engineer</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            line-height: 1.5;
+            color: #334155;
+            background: #f8fafc;
+            padding: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+            font-size: 13px;
+        }
+
+        /* CARD CONTAINER FOR WEB VIEW */
+        .resume-container {
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 20px;
+        }
+
+        .name {
+            font-size: 34px;
+            font-weight: 700;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+        }
+
+        .title {
+            font-size: 16px;
+            color: #2563eb;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 8px 24px;
+            font-size: 13px;
+            color: #475569;
+            margin-top: 5px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-item strong {
+            color: #0f172a;
+            margin-right: 5px;
+        }
+
+        .contact-item a {
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: #2563eb;
+        }
+
+        .qrcode {
+            height: 75px;
+            width: 75px;
+            border: 1px solid #e2e8f0;
+            padding: 4px;
+            border-radius: 6px;
+        }
+
+        /* LAYOUT ARCHITECTURE */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 40px;
+        }
+
+        /* SECTION STYLING */
+        .section {
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            color: #0f172a;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        /* BLOCKS & ITEMS */
+        .block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 4px;
+        }
+
+        .role,
+        .project-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .location-date {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .sub-role {
+            font-size: 12.5px;
+            color: #2563eb;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .project-links {
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .project-links a {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .project-links a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            list-style-type: none;
+            margin-bottom: 18px;
+        }
+
+        li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        li::before {
+            content: "•";
+            color: #2563eb;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* SKILLS STYLING */
+        .skill-group {
+            margin-bottom: 12px;
+        }
+
+        .skill-group strong {
+            color: #0f172a;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .skill-tags {
+            font-size: 12.5px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* EDUCATION & CERTIFICATIONS */
+        .education-item,
+        .cert-item {
+            margin-bottom: 14px;
+        }
+
+        .education-item h4 {
+            font-size: 13px;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        .education-item p {
+            color: #475569;
+            font-size: 12.5px;
+        }
+
+        /* ONE PAGE PRINT OPTIMIZATION */
+        @media print {
+            body {
+                padding: 0;
+                background: #fff;
+                color: #000;
+            }
+
+            .resume-container {
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .header {
+                margin-bottom: 20px;
+                padding-bottom: 12px;
+            }
+
+            .main-content {
+                gap: 30px;
+            }
+
+            .section {
+                margin-bottom: 20px;
+            }
+
+            ul {
+                margin-bottom: 12px;
+            }
+
+            @page {
+                size: A4 portrait;
+                margin: 1.2cm 1.4cm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="resume-container">
+        <!-- HEADER -->
+        <div class="header">
+            <div>
+                <h1 class="name">Mayank Kumar</h1>
+                <p class="title">Full Stack Engineer & AI Specialist</p>
+                <div class="contact-grid">
+                    <div class="contact-item"><strong>Phone:</strong> +91-</div>
+                    <div class="contact-item"><strong>Email:</strong> <a
+                            href="mailto:mayankkumardudi@gmail.com">mayankkumardudi@gmail.com</a></div>
+                    <div class="contact-item"><strong>GitHub:</strong> <a href="https://github.com/mayankdudi"
+                            target="_blank">github.com/mayankdudi</a></div>
+                    <div class="contact-item"><strong>Address:</strong> Ward No. 5, Dhigal, Jhunjhunu, Rajasthan</div>
+                </div>
+            </div>
+            <img class="qrcode" src="/image.png" alt="Portfolio QR" onerror="this.style.display='none'">
+        </div>
+
+        <div class="main-content">
+            <!-- LEFT COLUMN: EXPERIENCE & PROJECTS -->
+            <div>
+                <!-- WORK EXPERIENCE -->
+                <div class="section">
+                    <h2 class="section-title">Work Experience</h2>
+
+                    <div class="experience-block">
+                        <div class="block-header">
+                            <h3 class="role">Full Stack & AI Solutions Engineer</h3>
+                            <span class="location-date">2025 – Present</span>
+                        </div>
+                        <p class="sub-role">Freelance & Proprietary Open-Source Initiatives</p>
+                        <ul>
+                            <li><strong>Architected and deployed</strong> advanced end-to-end web architectures powered
+                                by React.js, Next.js, Node.js, and multi-tenant MongoDB databases.</li>
+                            <li><strong>Integrated Large Language Models (LLMs)</strong> and built autonomous agentic
+                                workflows capable of handling multi-step decision trees and self-correcting logic.</li>
+                            <li><strong>Designed and engineered</strong> production-grade RESTful APIs featuring custom
+                                AI middleware layers, optimizing streaming responses (Server-Sent Events) for real-time
+                                generative interfaces.</li>
+                            <li><strong>Spearheaded application security protocols</strong> by establishing
+                                cryptographic JWT authentication layers, secure HTTP-only cookie storage, and
+                                fine-grained Role-Based Access Control (RBAC).</li>
+                            <li><strong>Orchestrated responsive, pixel-perfect user interfaces</strong> via Tailwind CSS
+                                following strict mobile-first design frameworks and dynamic UI components.</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-block">
+                        <div class="block-header">
+                            <h3 class="role">Full Stack Engineering Intern</h3>
+                            <span class="location-date">Jan 2026 – Mar 2026</span>
+                        </div>
+                        <p class="sub-role">Techno IT Training Institute, Jhunjhunu</p>
+                        <ul>
+                            <li><strong>Collaborated closely with software engineering teams</strong> to ship scalable
+                                platform capabilities and modular backend APIs within core MERN stack ecosystems.</li>
+                            <li><strong>Authored and optimized highly reusable component trees</strong> inside React.js,
+                                directly lowering front-end rendering overhead and DOM tree redundancies.</li>
+                            <li><strong>Contributed to relational schema validation design</strong> within MongoDB,
+                                helping configure complex data pipeline metrics and aggregation models.</li>
+                            <li><strong>Diagnosed, isolated, and resolved software bugs</strong> across distributed
+                                frontend states and custom backend API routers using modern diagnostic software
+                                routines.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- PROJECTS -->
+                <div class="section">
+                    <h2 class="section-title">Key Engineering Projects</h2>
+
+                    <div class="project-block">
+                        <div class="block-header">
+                            <h3 class="project-title">AI-Powered School Management Platform</h3>
+                            <span class="location-date">Production Ready</span>
+                        </div>
+                        <p class="sub-role">Full-Stack Enterprise Hub (MERN Stack & AI Integration)</p>
+                        <div class="project-links">
+                            Repository Link: <a href="https://github.com/mayankdudi/school-management-system"
+                                target="_blank">github.com/mayankdudi/school-management-system</a>
+                        </div>
+                        <ul>
+                            <li><strong>Engineered a secure multi-tenant network hub</strong> regulating administrative
+                                and operational visibility parameters for Admins, Teachers, and Students.</li>
+                            <li><strong>Implemented an Agentic Workflow Assistant</strong> that autonomously analyzes
+                                student performance matrices to generate customized lesson roadmaps and automated report
+                                summaries.</li>
+                            <li><strong>Hardened data transmissions</strong> against security vulnerabilities by
+                                employing secured server-validated routing keys and cryptographically secure tokens.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="project-block">
+                        <div class="block-header">
+                            <h3 class="project-title">Centralized Smart Complaint Portal</h3>
+                            <span class="location-date">Active Development</span>
+                        </div>
+                        <p class="sub-role">Advanced Intelligent Citizen-to-Admin Workflow System</p>
+                        <ul>
+                            <li><strong>Developing a highly scalable case management system</strong> featuring automatic
+                                ticket sorting, sentiment tracking, and intent classification via LLM text extraction.
+                            </li>
+                            <li><strong>Integrating active ticket state machines</strong>, persistent execution auditing
+                                loops, and smart vector search capabilities to query past resolutions instantly.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: SKILLS, EDUCATION, HIGHLIGHTS -->
+            <div>
+                <!-- TECHNICAL SKILLS -->
+                <div class="section">
+                    <h2 class="section-title">Technical Expertise</h2>
+
+                    <div class="skill-group">
+                        <strong>Artificial Intelligence & Automation</strong>
+                        <div class="skill-tags">AI Agentic Workflows, LLM Integration (OpenAI, Anthropic), LangChain,
+                            LangGraph, Retrieval-Augmented Generation (RAG), Vector Databases (Pinecone, Milvus), Prompt
+                            Engineering</div>
+                    </div>
+
+                    <div class="skill-group">
+                        <strong>Core Languages</strong>
+                        <div class="skill-tags">JavaScript (ES6+), DOM Manipulation
+                            Data Structures & Algorithms (DSA), TypeScript, HTML5, CSS3, Relational SQL</div>
+                    </div>
+
+                    <div class="skill-group">
+                        <strong>Front-End Architecture</strong>
+                        <div class="skill-tags">React.js, Next.js, Redux Toolkit, Context API, Tailwind CSS, Responsive,
+                            Material UI (MUI)
+                            UI Design</div>
+                    </div>
+
+                    <div class="skill-group">
+                        <strong>Back-End Systems & Databases</strong>
+                        <div class="skill-tags">Node.js, Express.js, MongoDB, Mongoose ODM, Prisma, Drizzle,
+                            SQLQuery,Authentication & Authorization, OAuth 2.0, API Security, Aggregation Pipelines
+                            Data Modeling, Logging & Monitoring, Rate Limiting
+                            WebSockets
+                            RESTful APIs Design</div>
+                    </div>
+
+                    <div class="skill-group">
+                        <strong>DevOps & Tools</strong>
+                        <div class="skill-tags">Git, GitHub Actions, Docker Containers, Postman APIs, VS Code, CI/CD,
+                            Linux Commands, Nginx, Render, Vercel
+                            Netlify,Environment Configuration, Object-Oriented Programming (OOP), Error Handling, Scalable Application Development, Password Hashing (bcrypt), Data Encryption, End-to-End Development
+                            Baselines</div>
+                    </div>
+
+                    <div class="skill-group">
+                        <strong>Architectural Methodologies</strong>
+                        <div class="skill-tags">MVC Architecture, JWT Security, RBAC Models, CRUD Core Operations, Query
+                            Optimization</div>
+                    </div>
+                </div>
+
+                <!-- EDUCATION -->
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    <div class="education-item">
+                        <h4>Bachelor of Computer Applications (BCA)</h4>
+                        <p>Vivekananda Global University</p>
+                        <p class="location-date">Jaipur, Rajasthan | 2025 – Present</p>
+                    </div>
+                </div>
+
+                <!-- CERTIFICATIONS -->
+                <div class="section">
+                    <h2 class="section-title">Professional Credentials</h2>
+                    <div class="cert-item">
+                        <li>Advanced Certified Full Stack Web Developer (MERN)</li>
+                        <li>Building AI Agents & Advanced LangChain Architecture</li>
+                        <li>Certified JavaScript Software Development Specialist</li>
+                    </div>
+                </div>
+
+                <!-- CORE HIGHLIGHTS -->
+                <div class="section">
+                    <h2 class="section-title">Key Core Competencies</h2>
+                    <ul>
+                        <li>Proven portfolio of live full-stack production systems.</li>
+                        <li>Expertise in contextualizing applications with AI cognitive logic.</li>
+                        <li>Expert in setting up asynchronous API middleware testing loops.</li>
+                        <li>Agile diagnostics and efficient code refactoring capabilities.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
